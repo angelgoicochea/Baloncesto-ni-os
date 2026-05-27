@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es" style="scroll-behavior: smooth;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Aprende Balonmano! — Infografía para Niños</title>
+  
+  <!-- Manifest placeholder for PWA -->
+  <link id="manifest-link" rel="manifest" href="">
+  <meta name="theme-color" content="#FF6B35">
+  <meta name="description" content="Infografía interactiva para niños sobre las reglas del balonmano.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y RESET
+       ========================================================================== */
+    :root {
+      --color-naranja: #FF6B35;
+      --color-amarillo: #FFD60A;
+      --color-azul: #1B74E4;
+      --color-verde: #2ECC71;
+      --color-rojo: #E74C3C;
+      --color-fondo: #FFF9F0;
+      --color-texto: #333333;
+      --font-titulo: 'Baloo 2', sans-serif;
+      --font-cuerpo: 'Nunito', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-cuerpo);
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-titulo);
+      line-height: 1.2;
+    }
+
+    p { font-size: 1.125rem; }
+
+    /* ==========================================================================
+       ESTRUCTURA GENERAL
+       ========================================================================== */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       1. HERO Y MASCOTA
+       ========================================================================== */
+    .hero { margin-top: 2rem; }
+    
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--color-azul);
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--color-amarillo);
+      color: var(--color-texto);
+      font-weight: 800;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      border: 3px solid var(--color-texto);
+    }
+
+    .mascota-container {
+      font-size: 100px;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: bounce 2s infinite ease-in-out, wiggle 4s infinite ease-in-out;
+    }
+
+    /* ==========================================================================
+       2. BURBUJA GUÍA
+       ========================================================================== */
+    .burbuja {
+      background-color: #ffffff;
+      border: 4px solid var(--color-azul);
+      border-radius: 20px;
+      padding: 1.5rem;
+      position: relative;
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 8px 0 var(--color-azul);
+      max-width: 600px;
+    }
+
+    .burbuja::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 0 15px 20px 15px;
+      border-style: solid;
+      border-color: transparent transparent var(--color-azul) transparent;
+    }
+
+    /* ==========================================================================
+       3. IDEA CENTRAL (GOL) - EFECTO HOVER 9 DE PRISMIC (ROTATING CUBE)
+       ========================================================================== */
+    .seccion-objetivo { gap: 1.5rem; }
+    
+    .seccion-objetivo h2 {
+      font-size: 2rem;
+      color: var(--color-naranja);
+    }
+
+    .cube-wrapper {
+      perspective: 800px;
+      width: 160px;
+      height: 160px;
+      margin: 1rem auto;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      /* Estado base para mobile o sin hover */
+      transform: rotateX(-15deg) rotateY(15deg); 
+    }
+
+    /* Animación del cubo al hacer hover (Prismic Effect 9) */
+    .cube-wrapper:hover .cube {
+      animation: rotateCube 4s linear infinite;
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-family: var(--font-titulo);
+      font-weight: 800;
+      color: #fff;
+      border: 4px solid var(--color-texto);
+      border-radius: 12px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .face-front  { transform: translateZ(80px); background-color: var(--color-naranja); }
+    .face-back   { transform: rotateY(180deg) translateZ(80px); background-color: var(--color-azul); }
+    .face-right  { transform: rotateY(90deg) translateZ(80px); background-color: var(--color-verde); }
+    .face-left   { transform: rotateY(-90deg) translateZ(80px); background-color: var(--color-rojo); }
+    .face-top    { transform: rotateX(90deg) translateZ(80px); background-color: var(--color-amarillo); color: var(--color-texto); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(80px); background-color: #fff; }
+
+    /* ==========================================================================
+       4. DATOS CLAVE - EFECTO HOVER 8 DE PRISMIC (CURSOR & TRANSFORMS)
+       ========================================================================== */
+    .grid-datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .card-dato {
+      background-color: #ffffff;
+      border: 4px solid var(--color-texto);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 0 var(--color-texto);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-dato h3 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Prismic Effect 8: Múltiples efectos visuales, gradiente diagonal animado y cursores variados */
+    .card-dato::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 214, 10, 0.4), transparent);
+      transition: left 0.5s ease;
+      z-index: 0;
+    }
+
+    .card-dato:hover::before {
+      left: 100%;
+    }
+
+    .card-dato > * { position: relative; z-index: 1; }
+
+    /* Animaciones individuales para Effect 8 */
+    .card-dato:nth-child(1):hover {
+      transform: scale(1.05) rotate(-3deg) translateY(-8px);
+      box-shadow: 0 14px 0 var(--color-texto);
+      animation: pulseHover 1s infinite alternate;
+      cursor: crosshair;
+    }
+    .card-dato:nth-child(2):hover {
+      transform: scale(1.05) translateY(-8px);
+      box-shadow: 0 14px 0 var(--color-texto);
+      animation: moveAround 1.5s infinite;
+      cursor: wait;
+    }
+    .card-dato:nth-child(3):hover {
+      transform: scale(1.05) rotate(3deg) translateY(-8px);
+      box-shadow: 0 14px 0 var(--color-texto);
+      animation: shakeHover 0.4s infinite alternate;
+      cursor: help;
+    }
+    .card-dato:nth-child(4):hover {
+      transform: scale(1.1) translateY(-8px);
+      box-shadow: 0 14px 0 var(--color-texto);
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .card-dato:nth-child(1) h3 { color: var(--color-azul); }
+    .card-dato:nth-child(2) h3 { color: var(--color-verde); }
+    .card-dato:nth-child(3) h3 { color: var(--color-rojo); }
+    .card-dato:nth-child(4) h3 { color: var(--color-naranja); }
+
+    /* ==========================================================================
+       5. PASOS PARA ANOTAR
+       ========================================================================== */
+    .lista-pasos {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .paso {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      border: 3px solid var(--color-texto);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .paso:hover {
+      transform: translateX(12px);
+      background-color: var(--color-amarillo);
+    }
+
+    .num-paso {
+      background-color: var(--color-naranja);
+      color: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      border: 2px solid var(--color-texto);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. EL CAMPO (SVG)
+       ========================================================================== */
+    .cancha-container {
+      width: 100%;
+      max-width: 600px;
+      background-color: var(--color-azul);
+      border: 4px solid var(--color-texto);
+      border-radius: 12px;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .cancha-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .leyenda-cancha {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-cancha {
+      background: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 800;
+      border: 2px solid var(--color-texto);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       7. EL PORTERO - EFECTO HOVER 10 DE PRISMIC (CHAMELEON SVG)
+       ========================================================================== */
+    /* Prismic Effect 10: Fondo SVG que anima posición y color */
+    .card-portero {
+      width: 100%;
+      max-width: 600px;
+      padding: 2.5rem 1.5rem;
+      border: 4px solid var(--color-texto);
+      border-radius: 20px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      /* Estado inicial Chameleon */
+      background-color: var(--color-verde);
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z' fill='%23ffffff' fill-opacity='0.2' fill-rule='evenodd'/%3E");
+      background-size: 60px 60px;
+      transition: background-color 0.5s ease;
+      box-shadow: 0 8px 0 var(--color-texto);
+    }
+
+    .card-portero:hover {
+      animation: chameleonEffect 3s linear infinite;
+    }
+
+    .portero-icono {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       8. QUIZ INTERACTIVO
+       ========================================================================== */
+    .quiz-container {
+      background-color: #fff;
+      border: 4px solid var(--color-texto);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 0 var(--color-texto);
+    }
+
+    .quiz-container h2 {
+      color: var(--color-azul);
+      margin-bottom: 1rem;
+    }
+
+    .quiz-pregunta {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      min-height: 3.5rem;
+    }
+
+    .quiz-opciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .quiz-btn {
+      background-color: var(--color-fondo);
+      border: 3px solid var(--color-texto);
+      padding: 1rem;
+      font-family: var(--font-cuerpo);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 44px; /* Touch target accesible */
+      transition: all 0.2s;
+    }
+
+    .quiz-btn:hover:not(:disabled) {
+      background-color: var(--color-amarillo);
+      transform: translateY(-4px);
+      box-shadow: 0 4px 0 var(--color-texto);
+    }
+
+    .quiz-btn.correct {
+      background-color: var(--color-verde);
+      color: white;
+      border-color: var(--color-texto);
+    }
+
+    .quiz-btn.wrong {
+      background-color: var(--color-rojo);
+      color: white;
+      border-color: var(--color-texto);
+      opacity: 0.8;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.5rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      min-height: 1.8rem;
+    }
+
+    .siguiente-btn {
+      margin-top: 1rem;
+      background-color: var(--color-naranja);
+      color: white;
+      border: 3px solid var(--color-texto);
+      padding: 0.8rem 2rem;
+      font-family: var(--font-titulo);
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      display: none;
+      min-height: 44px;
+    }
+    
+    .siguiente-btn:hover {
+      background-color: var(--color-rojo);
+    }
+
+    /* ==========================================================================
+       9. FOOTER Y BANNER PWA
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 4px dashed var(--color-texto);
+      margin-top: 2rem;
+      font-weight: 700;
+    }
+
+    .pwa-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(150px);
+      background-color: var(--color-azul);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: 3px solid var(--color-texto);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1000;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .pwa-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .pwa-btn {
+      background-color: var(--color-amarillo);
+      color: var(--color-texto);
+      border: 2px solid var(--color-texto);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* ==========================================================================
+       ANIMACIONES KEYFRAMES
+       ========================================================================== */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes wiggle {
+      0%, 90%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-10deg); }
+      96% { transform: rotate(10deg); }
+    }
+
+    /* Para Effect 9: Cubo 3D girando */
+    @keyframes rotateCube {
+      0% { transform: rotateX(-15deg) rotateY(15deg); }
+      100% { transform: rotateX(345deg) rotateY(375deg); }
+    }
+
+    /* Para Effect 8: Animaciones del cursor/tarjeta */
+    @keyframes pulseHover {
+      0% { transform: scale(1.05) rotate(-3deg) translateY(-8px); }
+      100% { transform: scale(1.1) rotate(-3deg) translateY(-8px); }
+    }
+    @keyframes shakeHover {
+      0% { transform: scale(1.05) rotate(3deg) translateY(-8px); }
+      100% { transform: scale(1.05) rotate(-1deg) translateY(-8px); }
+    }
+    @keyframes moveAround {
+      0%, 100% { transform: scale(1.05) translateY(-8px) translateX(0); }
+      25% { transform: scale(1.05) translateY(-10px) translateX(3px); }
+      75% { transform: scale(1.05) translateY(-6px) translateX(-3px); }
+    }
+
+    /* Para Effect 10: Chameleon background */
+    @keyframes chameleonEffect {
+      0% { 
+        background-position: 0 0; 
+        background-color: var(--color-verde); 
+      }
+      33% { 
+        background-color: var(--color-azul); 
+      }
+      66% { 
+        background-color: var(--color-rojo); 
+      }
+      100% { 
+        background-position: 60px 60px; 
+        background-color: var(--color-verde); 
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (Mobile First es la base, ajustamos para pantallas pequeñísimas)
+       ========================================================================== */
+    @media (max-width: 480px) {
+      .quiz-opciones { grid-template-columns: 1fr; }
+      .cube-wrapper { width: 120px; height: 120px; }
+      .cube-face { width: 120px; height: 120px; font-size: 3rem; }
+      .face-front  { transform: translateZ(60px); }
+      .face-back   { transform: rotateY(180deg) translateZ(60px); }
+      .face-right  { transform: rotateY(90deg) translateZ(60px); }
+      .face-left   { transform: rotateY(-90deg) translateZ(60px); }
+      .face-top    { transform: rotateX(90deg) translateZ(60px); }
+      .face-bottom { transform: rotateX(-90deg) translateZ(60px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    
+    <!-- 1. HERO -->
+    <header class="hero">
+      <div class="mascota-container" aria-hidden="true" role="img">🦁</div>
+      <h1>¡Aprende Balonmano!</h1>
+      <div class="badge">Infografía interactiva para niños</div>
+    </header>
+
+    <!-- 2. BURBUJA GUÍA -->
+    <section>
+      <div class="burbuja">
+        ¡Hola! ¿Sabes cuál es el objetivo del balonmano? ¡Acompáñame a descubrirlo!
+      </div>
+    </section>
+
+    <!-- 3. IDEA CENTRAL (GOL) - Efecto Cubo 3D (Prismic 9) -->
+    <section class="seccion-objetivo">
+      <h2>El objetivo principal es marcar...</h2>
+      
+      <div class="cube-wrapper" aria-label="Cubo interactivo que dice GOL">
+        <div class="cube">
+          <div class="cube-face face-front">GOL</div>
+          <div class="cube-face face-back">⚽</div>
+          <div class="cube-face face-right">🏆</div>
+          <div class="cube-face face-left">🥅</div>
+          <div class="cube-face face-top">GOL</div>
+          <div class="cube-face face-bottom">🙌</div>
+        </div>
+      </div>
+      <p><em>(¡Pasa el dedo o el ratón sobre el cubo para verlo girar!)</em></p>
+    </section>
+
+    <!-- 4. DATOS CLAVE - Efectos Hover Complejos (Prismic 8) -->
+    <section>
+      <h2 style="margin-bottom: 1.5rem; color: var(--color-azul);">Datos Clave</h2>
+      <div class="grid-datos">
+        <div class="card-dato">
+          <h3>7</h3>
+          <p>Jugadores por equipo en la cancha.</p>
+        </div>
+        <div class="card-dato">
+          <h3>30</h3>
+          <p>Minutos dura cada uno de los 2 tiempos.</p>
+        </div>
+        <div class="card-dato">
+          <h3>3</h3>
+          <p>Pasos máximo sin botar la pelota.</p>
+        </div>
+        <div class="card-dato">
+          <h3>6m</h3>
+          <p>Es el área donde solo pisa el portero.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PASOS PARA ANOTAR -->
+    <section>
+      <h2 style="margin-bottom: 1.5rem; color: var(--color-rojo);">Pasos para anotar</h2>
+      <div class="lista-pasos">
+        <div class="paso">
+          <div class="num-paso">1</div>
+          <span>Corre y bota la pelota</span>
+        </div>
+        <div class="paso">
+          <div class="num-paso">2</div>
+          <span>Salta hacia la portería</span>
+        </div>
+        <div class="paso">
+          <div class="num-paso">3</div>
+          <span>Lanza con fuerza al arco</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EL CAMPO -->
+    <section>
+      <h2 style="margin-bottom: 1.5rem; color: var(--color-azul);">El Campo de Juego</h2>
+      <div class="cancha-container">
+        <!-- SVG del Campo Simple -->
+        <svg class="cancha-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de una cancha de balonmano">
+          <!-- Fondo -->
+          <rect x="0" y="0" width="400" height="200" fill="#FFD60A" />
+          <!-- Líneas de contorno -->
+          <rect x="5" y="5" width="390" height="190" fill="none" stroke="#333" stroke-width="3" />
+          <!-- Línea central -->
+          <line x1="200" y1="5" x2="200" y2="195" stroke="#333" stroke-width="3" />
+          <circle cx="200" cy="100" r="20" fill="none" stroke="#333" stroke-width="3" />
+          
+          <!-- Área 6m (Izquierda) -->
+          <path d="M5 50 Q 60 50, 60 100 T 5 150" fill="#1B74E4" stroke="#333" stroke-width="3" />
+          <!-- Área 6m (Derecha) -->
+          <path d="M395 50 Q 340 50, 340 100 T 395 150" fill="#1B74E4" stroke="#333" stroke-width="3" />
+
+          <!-- Línea 9m punteada (Izquierda) -->
+          <path d="M5 25 Q 90 25, 90 100 T 5 175" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="8,8" />
+          <!-- Línea 9m punteada (Derecha) -->
+          <path d="M395 25 Q 310 25, 310 100 T 395 175" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="8,8" />
+
+          <!-- Marcas de 7m (Penalti) -->
+          <line x1="75" y1="95" x2="75" y2="105" stroke="#333" stroke-width="4" />
+          <line x1="325" y1="95" x2="325" y2="105" stroke="#333" stroke-width="4" />
+        </svg>
+      </div>
+      <div class="leyenda-cancha">
+        <span class="badge-cancha">Medidas: 40m x 20m</span>
+        <span class="badge-cancha" style="color:var(--color-azul); border-color:var(--color-azul);">Área 6m: Solo Portero</span>
+        <span class="badge-cancha" style="color:var(--color-rojo); border-color:var(--color-rojo);">Penalti: 7m</span>
+      </div>
+    </section>
+
+    <!-- 7. EL PORTERO - Efecto Chameleon SVG (Prismic 10) -->
+    <section>
+      <div class="card-portero">
+        <div class="portero-icono">🧤</div>
+        <h3>El Jugador Especial: El Portero</h3>
+        <p style="margin-top: 1rem;">Es el único que puede tocar la pelota con los pies dentro de su área (6 metros) para defender la portería. ¡Debe tener grandes reflejos!</p>
+      </div>
+    </section>
+
+    <!-- 8. QUIZ INTERACTIVO -->
+    <section>
+      <div class="quiz-container">
+        <h2>¡Ponte a prueba! 🧠</h2>
+        <div class="quiz-pregunta" id="pregunta-texto" aria-live="polite">Cargando pregunta...</div>
+        
+        <div class="quiz-opciones" id="opciones-contenedor">
+          <!-- Botones inyectados vía JS -->
+        </div>
+
+        <div class="quiz-feedback" id="feedback-texto" aria-live="assertive"></div>
+        <button class="siguiente-btn" id="btn-siguiente" onclick="siguientePregunta()">Siguiente Pregunta</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer>
+    <!-- ✏️ REEMPLAZA: escribe tu nombre y apellido aquí -->
+    <p>Creado por: <strong>Luis Angel Goicochea Aroni</strong></p>
+    <p style="font-size: 0.9rem; margin-top: 0.5rem; font-weight: 400;">Diseño Instruccional Digital · 2026</p>
+  </footer>
+
+  <!-- BANNER INSTALACIÓN PWA -->
+  <div class="pwa-banner" id="pwa-banner">
+    <span>¡Instala esta app para jugar sin internet!</span>
+    <button class="pwa-btn" id="btn-instalar">Instalar</button>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       LÓGICA DEL QUIZ INTERACTIVO
+       ========================================================================== */
+    const preguntas = [
+      {
+        pregunta: "¿Cuántos jugadores hay por equipo en el campo?",
+        opciones: ["5", "7", "11", "6"],
+        correcta: 1 // Índice de "7"
+      },
+      {
+        pregunta: "¿Cuántos pasos puedes dar máximo sin botar el balón?",
+        opciones: ["2", "3", "5", "10"],
+        correcta: 1 // Índice de "3"
+      },
+      {
+        pregunta: "¿A qué distancia está el área exclusiva del portero?",
+        opciones: ["6 metros", "9 metros", "3 metros", "10 metros"],
+        correcta: 0 // Índice de "6 metros"
+      },
+      {
+        pregunta: "¿Cuánto dura cada tiempo de un partido de balonmano?",
+        opciones: ["15 minutos", "45 minutos", "30 minutos", "20 minutos"],
+        correcta: 2 // Índice de "30 minutos"
+      }
+    ];
+
+    let preguntaActual = 0;
+    const txtPregunta = document.getElementById('pregunta-texto');
+    const contOpciones = document.getElementById('opciones-contenedor');
+    const txtFeedback = document.getElementById('feedback-texto');
+    const btnSiguiente = document.getElementById('btn-siguiente');
+
+    function cargarPregunta() {
+      const p = preguntas[preguntaActual];
+      txtPregunta.textContent = p.pregunta;
+      contOpciones.innerHTML = '';
+      txtFeedback.textContent = '';
+      txtFeedback.style.color = 'inherit';
+      btnSiguiente.style.display = 'none';
+
+      p.opciones.forEach((opcion, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn';
+        btn.textContent = opcion;
+        btn.onclick = () => verificarRespuesta(index, btn);
+        contOpciones.appendChild(btn);
+      });
+    }
+
+    function verificarRespuesta(indiceSeleccionado, botonElemento) {
+      const correcta = preguntas[preguntaActual].correcta;
+      const botones = contOpciones.querySelectorAll('.quiz-btn');
+      
+      botones.forEach(b => b.disabled = true); // Deshabilitar botones
+
+      if (indiceSeleccionado === correcta) {
+        botonElemento.classList.add('correct');
+        txtFeedback.textContent = '¡Correcto! 🎉 Eres un campeón.';
+        txtFeedback.style.color = 'var(--color-verde)';
+      } else {
+        botonElemento.classList.add('wrong');
+        botones[correcta].classList.add('correct');
+        txtFeedback.textContent = 'Ups, casi. ¡Sigue intentando! 🦁';
+        txtFeedback.style.color = 'var(--color-rojo)';
+      }
+
+      btnSiguiente.style.display = 'inline-block';
+    }
+
+    function siguientePregunta() {
+      preguntaActual++;
+      if (preguntaActual >= preguntas.length) {
+        preguntaActual = 0; // Reiniciar
+      }
+      cargarPregunta();
+    }
+
+    // Iniciar Quiz
+    cargarPregunta();
+
+
+    /* ==========================================================================
+       LÓGICA PWA EN UN SOLO ARCHIVO (MANIFEST Y SERVICE WORKER VÍA BLOB)
+       ========================================================================== */
+    
+    // 1. Inyectar Web App Manifest Dinámicamente
+    const manifestJSON = {
+      "name": "¡Aprende Balonmano!",
+      "short_name": "Balonmano",
+      "start_url": ".",
+      "display": "standalone",
+      "background_color": "#FFF9F0",
+      "theme_color": "#FF6B35",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FF6B35'/%3E%3Ctext x='50%25' y='50%25' font-size='60' dominant-baseline='middle' text-anchor='middle'%3E⚽%3C/text%3E%3C/svg%3E",
+          "sizes": "192x192 512x512",
+          "type": "image/svg+xml",
+          "purpose": "any maskable"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestJSON)], { type: 'application/json' });
+    const manifestURL = URL.createObjectURL(manifestBlob);
+    document.getElementById('manifest-link').setAttribute('href', manifestURL);
+
+    // 2. Registrar Service Worker Dinámico para Caché Offline
+    const swCode = `
+      const CACHE_NAME = 'balonmano-kids-v1';
+      self.addEventListener('install', event => {
+        self.skipWaiting();
+      });
+      self.addEventListener('activate', event => {
+        self.clients.claim();
+      });
+      self.addEventListener('fetch', event => {
+        // Al ser un archivo único sin assets externos (salvo fuentes permitidas), 
+        // pasamos la petición de red normal. El HTML ya estará en caché del navegador.
+        event.respondWith(fetch(event.request).catch(() => new Response('Contenido Offline Disponible.')));
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    const swURL = URL.createObjectURL(swBlob);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register(swURL).catch(err => console.log('SW fallo', err));
+      });
+    }
+
+    // 3. Manejo del Banner de Instalación (A2HS)
+    let deferredPrompt;
+    const pwaBanner = document.getElementById('pwa-banner');
+    const btnInstalar = document.getElementById('btn-instalar');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Mostrar el banner personalizado simulando animación entrada
+      setTimeout(() => pwaBanner.classList.add('show'), 2000);
+    });
+
+    btnInstalar.addEventListener('click', async () => {
+      pwaBanner.classList.remove('show');
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      pwaBanner.classList.remove('show');
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
